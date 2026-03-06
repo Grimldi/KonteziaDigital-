@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontezia Digital – Contenido Inteligente</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Open+Sans:wght@300;400;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Open Sans',sans-serif;background:#0f0f0f;color:#fff;padding-bottom:80px}
+
+/* BANNER FLOTANTE */
+.wa-banner{position:fixed;bottom:0;left:0;right:0;z-index:999;background:linear-gradient(90deg,#1a1a1a,#1f0f35);border-top:2px solid #8B4FC9;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wa-banner-left{display:flex;align-items:center;gap:12px}
+.wa-banner-left span{font-size:24px}
+.wa-banner-text p{font-size:11px;color:#888}
+.wa-banner-text strong{font-family:'Montserrat',sans-serif;font-size:13px;color:#fff;display:block}
+.wa-btn-banner{background:linear-gradient(90deg,#25D366,#1da851);color:#fff;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;padding:10px 20px;border-radius:30px;text-decoration:none;white-space:nowrap;letter-spacing:1px}
+.wa-btn-banner:hover{opacity:0.9}
+
+
+
+/* HERO */
+.hero{text-align:center;padding:80px 20px 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#8B4FC9,#7FD957,#8B4FC9)}
+.hero::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(139,79,201,0.08) 0%,transparent 70%);pointer-events:none}
+.hero-tag{display:inline-block;background:#1a1a1a;border:1px solid #333;padding:6px 18px;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#7FD957;margin-bottom:28px}
+.hero h1{font-family:'Montserrat',sans-serif;font-size:52px;font-weight:900;line-height:1.05;margin-bottom:20px;position:relative;z-index:1}
+.hero h1 em{color:#8B4FC9;font-style:normal}
+.hero-sub{font-size:17px;color:#999;max-width:560px;margin:0 auto 14px;line-height:1.7}
+.hero-sub strong{color:#fff}
+.hero-proof{font-size:13px;color:#666;margin-bottom:40px}
+.hero-proof span{color:#7FD957;font-weight:700}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-main{background:linear-gradient(90deg,#8B4FC9,#6a35a8);color:#fff;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;padding:16px 32px;border-radius:12px;text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:opacity 0.2s}
+.btn-main:hover{opacity:0.85}
+.btn-sec{background:transparent;border:2px solid #333;color:#fff;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;padding:14px 28px;border-radius:12px;text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:border-color 0.2s}
+.btn-sec:hover{border-color:#8B4FC9}
+
+/* DOLOR */
+.dolor{background:#111;padding:60px 20px;text-align:center}
+.dolor h2{font-family:'Montserrat',sans-serif;font-size:28px;font-weight:800;margin-bottom:12px}
+.dolor h2 em{color:#ff4444;font-style:normal}
+.dolor p{color:#888;max-width:560px;margin:0 auto 40px;font-size:15px;line-height:1.7}
+.dolor-grid{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;max-width:900px;margin:0 auto}
+.dolor-item{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:20px 24px;flex:1;min-width:220px;max-width:260px;text-align:left}
+.dolor-item .icon{font-size:24px;margin-bottom:10px}
+.dolor-item p{font-size:13px;color:#888;line-height:1.6}
+.dolor-item p strong{color:#fff;display:block;margin-bottom:4px;font-size:14px}
+
+/* SOLUCION */
+.solucion{padding:70px 20px;text-align:center}
+.section-tag{display:inline-block;background:rgba(139,79,201,0.15);border:1px solid rgba(139,79,201,0.3);padding:5px 16px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8B4FC9;margin-bottom:20px}
+.solucion h2{font-family:'Montserrat',sans-serif;font-size:34px;font-weight:900;margin-bottom:12px;line-height:1.1}
+.solucion h2 em{color:#7FD957;font-style:normal}
+.solucion p{color:#888;max-width:520px;margin:0 auto 50px;font-size:15px;line-height:1.7}
+.sol-grid{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;max-width:1000px;margin:0 auto}
+.sol-item{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:16px;padding:28px;flex:1;min-width:200px;max-width:220px;text-align:center;transition:border-color 0.3s,transform 0.3s}
+.sol-item:hover{border-color:#8B4FC9;transform:translateY(-4px)}
+.sol-num{font-family:'Montserrat',sans-serif;font-size:36px;font-weight:900;color:#8B4FC9;line-height:1}
+.sol-num span{font-size:14px}
+.sol-item h4{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;margin:8px 0 6px;color:#fff}
+.sol-item p{font-size:12px;color:#666;line-height:1.6}
+
+/* VIDEO SECTION */
+.video-sec{background:#111;padding:70px 20px;text-align:center}
+.video-sec h2{font-family:'Montserrat',sans-serif;font-size:34px;font-weight:900;margin-bottom:12px}
+.video-sec h2 em{color:#8B4FC9;font-style:normal}
+.video-sec .sub{color:#888;max-width:540px;margin:0 auto 16px;font-size:15px;line-height:1.7}
+.video-badge{display:inline-block;background:linear-gradient(90deg,#8B4FC9,#7FD957);padding:6px 20px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:40px}
+.video-tipos{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;max-width:900px;margin:0 auto 40px}
+.video-tipo{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:12px;padding:18px 20px;flex:1;min-width:160px;max-width:190px;text-align:left}
+.video-tipo .mes{font-size:10px;font-weight:700;letter-spacing:2px;color:#8B4FC9;text-transform:uppercase;margin-bottom:6px}
+.video-tipo h4{font-size:13px;font-weight:700;color:#fff;margin-bottom:4px}
+.video-tipo p{font-size:11px;color:#666;line-height:1.5}
+
+/* PRECIOS */
+.precios{padding:70px 20px;text-align:center}
+.precios h2{font-family:'Montserrat',sans-serif;font-size:34px;font-weight:900;margin-bottom:12px}
+.precios h2 em{color:#7FD957;font-style:normal}
+.precios .sub{color:#888;max-width:480px;margin:0 auto 50px;font-size:15px}
+.cards{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;max-width:1050px;margin:0 auto}
+.card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:20px;padding:36px 28px;flex:1;min-width:270px;max-width:320px;position:relative;transition:transform 0.3s,border-color 0.3s;text-align:left}
+.card:hover{transform:translateY(-6px);border-color:#8B4FC9}
+.card.featured{background:linear-gradient(145deg,#1e0f35,#2a1550);border:2px solid #8B4FC9;transform:scale(1.03)}
+.card.featured:hover{transform:scale(1.03) translateY(-6px)}
+.featured-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#8B4FC9,#7FD957);padding:5px 20px;border-radius:20px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;white-space:nowrap}
+.card-name{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8B4FC9;margin-bottom:6px}
+.card-title{font-family:'Montserrat',sans-serif;font-size:20px;font-weight:800;margin-bottom:20px;line-height:1.2}
+.price-amount{font-family:'Montserrat',sans-serif;font-size:44px;font-weight:900}
+.price-amount span{font-size:20px;color:#8B4FC9}
+.price-period{font-size:12px;color:#555;margin-bottom:24px}
+.divider{height:1px;background:#2a2a2a;margin:20px 0}
+.card.featured .divider{background:#3a2060}
+.inc-title{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#444;margin-bottom:14px}
+.card.featured .inc-title{color:#8B4FC9}
+.it{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.it-check{color:#7FD957;font-size:14px;margin-top:1px;flex-shrink:0}
+.it p{font-size:13px;color:#bbb;line-height:1.5}
+.it p strong{color:#fff}
+.btn-card{display:block;text-align:center;padding:14px;border-radius:12px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:24px;text-decoration:none;transition:opacity 0.2s}
+.btn-purple{background:linear-gradient(90deg,#8B4FC9,#6a35a8);color:#fff}
+.btn-purple:hover{opacity:0.85}
+.btn-green{background:linear-gradient(90deg,#5aad35,#7FD957);color:#1a1a1a}
+.btn-green:hover{opacity:0.85}
+.btn-outline-card{border:2px solid #333;color:#fff;background:transparent}
+.btn-outline-card:hover{border-color:#8B4FC9}
+
+/* PAGO */
+.pago-sec{background:#111;padding:50px 20px;text-align:center}
+.pago-sec h3{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#555;margin-bottom:28px}
+.pago-steps{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap}
+.pago-step{text-align:center;padding:20px 28px;background:#1a1a1a;border-radius:12px;min-width:140px}
+.pago-step .num{font-family:'Montserrat',sans-serif;font-size:30px;font-weight:900;color:#8B4FC9}
+.pago-step .num sup{font-size:14px}
+.pago-step p{font-size:11px;color:#666;margin-top:4px;line-height:1.5}
+.arrow{color:#333;font-size:22px;padding:0 10px}
+
+/* NO INCLUYE */
+.no-sec{padding:40px 20px;text-align:center}
+.no-sec h3{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#444;margin-bottom:20px}
+.no-grid{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.no-item{background:#111;border:1px solid #1f1f1f;border-radius:8px;padding:8px 16px;font-size:12px;color:#444;display:flex;align-items:center;gap:6px}
+.no-item::before{content:'✕';color:#ff4444;font-size:10px;font-weight:700}
+
+/* POR QUE */
+.porque{padding:70px 20px;text-align:center}
+.porque h2{font-family:'Montserrat',sans-serif;font-size:30px;font-weight:900;margin-bottom:40px}
+.porque h2 em{color:#8B4FC9;font-style:normal}
+.porque-grid{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;max-width:900px;margin:0 auto}
+.porque-item{background:#1a1a1a;border-radius:14px;padding:24px;flex:1;min-width:180px;max-width:200px;text-align:center}
+.porque-item .icon{font-size:28px;margin-bottom:12px}
+.porque-item h4{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:#fff;margin-bottom:6px}
+.porque-item p{font-size:12px;color:#666;line-height:1.5}
+
+/* CTA FINAL */
+.cta-final{background:linear-gradient(145deg,#1e0f35,#2a1550);padding:70px 20px;text-align:center;position:relative;overflow:hidden}
+.cta-final::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#8B4FC9,#7FD957)}
+.cta-final h2{font-family:'Montserrat',sans-serif;font-size:36px;font-weight:900;margin-bottom:14px}
+.cta-final h2 em{color:#7FD957;font-style:normal}
+.cta-final p{color:#888;max-width:480px;margin:0 auto 32px;font-size:15px;line-height:1.7}
+.espacios{display:inline-flex;gap:8px;margin-bottom:32px}
+.espacio{width:32px;height:10px;border-radius:5px;background:#8B4FC9}
+.espacio.libre{background:#7FD957}
+.espacio.ocupado{background:#333}
+.espacios-txt{font-size:12px;color:#666;margin-bottom:32px}
+.espacios-txt strong{color:#7FD957}
+
+/* FOOTER */
+footer{background:#0a0a0a;padding:30px 20px;text-align:center;border-top:1px solid #1a1a1a}
+footer p{font-size:12px;color:#333}
+footer strong{color:#8B4FC9}
+</style>
+</head>
+<body>
+
+<!-- BANNER FLOTANTE -->
+<div class="wa-banner">
+  <div class="wa-banner-left">
+    <span>💬</span>
+    <div class="wa-banner-text">
+      <strong>¿Tienes dudas? Escríbenos ahora</strong>
+      <p>Respondemos rápido · Sin compromiso</p>
+    </div>
+  </div>
+  <a class="wa-btn-banner" href="https://wa.link/6andp6" target="_blank">Enviar WhatsApp</a>
+</div>
+
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">📍 Comitán de Domínguez, Chiapas</div>
+  <h1>Tu negocio merece<br>contenido que <em>vende</em></h1>
+  <p class="hero-sub">Publicaciones, reels, flyers y videos profesionales cada semana. <strong>Tú solo atiende a tus clientes.</strong></p>
+  <p class="hero-proof">Ya trabajamos con <span>gimnasios y restaurantes</span> en Comitán</p>
+  <div class="hero-ctas">
+    <a class="btn-main" href="https://wa.link/4yqbky" target="_blank">Quiero el paquete mensual</a>
+    <a class="btn-sec" href="#precios">Ver precios</a>
+  </div>
+</section>
+
+<!-- DOLOR -->
+<section class="dolor" id="que-hacemos">
+  <h2>¿Tu negocio tiene este <em>problema</em>?</h2>
+  <p>La mayoría de los negocios en Comitán tienen buena atención pero presencia digital amateur. Eso les cuesta clientes todos los días.</p>
+  <div class="dolor-grid">
+    <div class="dolor-item">
+      <div class="icon">😓</div>
+      <p><strong>No tienes tiempo</strong>Para crear contenido consistente y de calidad cada semana.</p>
+    </div>
+    <div class="dolor-item">
+      <div class="icon">😤</div>
+      <p><strong>Ya contrataste a alguien</strong>Y no cumplió. Publicaciones genéricas, sin estrategia.</p>
+    </div>
+    <div class="dolor-item">
+      <div class="icon">😔</div>
+      <p><strong>Tu competencia</strong>Se ve más profesional en redes aunque tú tengas mejor servicio.</p>
+    </div>
+    <div class="dolor-item">
+      <div class="icon">💸</div>
+      <p><strong>Las agencias grandes</strong>Cobran $15,000–$30,000/mes y no conocen tu negocio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCIÓN -->
+<section class="solucion">
+  <div class="section-tag">La solución</div>
+  <h2>Contenido profesional,<br><em>semana a semana</em></h2>
+  <p>Sin que tengas que pensar en ello. Nosotros producimos, publicamos y tú te enfocas en lo que haces mejor.</p>
+  <div class="sol-grid">
+    <div class="sol-item">
+      <div class="sol-num">12<span>/mes</span></div>
+      <h4>Reels base</h4>
+      <p>Contenido constante para mantener presencia activa</p>
+    </div>
+    <div class="sol-item">
+      <div class="sol-num">4<span>/mes</span></div>
+      <h4>Reels promocionales</h4>
+      <p>Diseñados para generar interés y llamadas de acción</p>
+    </div>
+    <div class="sol-item">
+      <div class="sol-num">12<span>/mes</span></div>
+      <h4>Flyers digitales</h4>
+      <p>Promociones y anuncios listos para compartir</p>
+    </div>
+    <div class="sol-item">
+      <div class="sol-num">1<span>/mes</span></div>
+      <h4>Video Pro</h4>
+      <p>Diferente cada mes. El que más impresiona.</p>
+    </div>
+    <div class="sol-item">
+      <div class="sol-num">✓</div>
+      <h4>Publicación incluida</h4>
+      <p>Subimos todo por ti. Tú solo atiende clientes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO PRO -->
+<section class="video-sec" id="video">
+  <div class="section-tag">El diferenciador</div>
+  <h2>Video Promocional<br><em>Inteligente Pro</em></h2>
+  <p class="sub">No es el mismo video cada mes. Cada entrega es una pieza diferente, con propósito distinto y producción de altísima calidad.</p>
+  <div class="video-badge">✨ Un video diferente cada mes incluido en tu paquete</div>
+  <div class="video-tipos">
+    <div class="video-tipo">
+      <div class="mes">Mes 1</div>
+      <h4>Presentación épica</h4>
+      <p>La primera impresión de tu negocio en video</p>
+    </div>
+    <div class="video-tipo">
+      <div class="mes">Mes 2</div>
+      <h4>Transformaciones reales</h4>
+      <p>Resultados y casos de éxito de tus clientes</p>
+    </div>
+    <div class="video-tipo">
+      <div class="mes">Mes 3</div>
+      <h4>Detrás de cámaras</h4>
+      <p>Tu equipo, tu proceso, tu autenticidad</p>
+    </div>
+    <div class="video-tipo">
+      <div class="mes">Mes 4</div>
+      <h4>Promoción especial</h4>
+      <p>Oferta o reto del mes para generar acción</p>
+    </div>
+    <div class="video-tipo">
+      <div class="mes">Mes 5</div>
+      <h4>Testimonio cinematográfico</h4>
+      <p>Un cliente real, producción de nivel cine</p>
+    </div>
+    <div class="video-tipo">
+      <div class="mes">Mes 6+</div>
+      <h4>Siempre diferente</h4>
+      <p>Nunca se repite. Siempre impresiona.</p>
+    </div>
+  </div>
+  <a class="btn-main" href="https://wa.link/veht57" target="_blank">Quiero solo el video — $2,000 MXN</a>
+</section>
+
+<!-- PRECIOS -->
+<section class="precios" id="precios">
+  <div class="section-tag">Inversión</div>
+  <h2>Precios <em>claros</em>, sin sorpresas</h2>
+  <p class="sub">Promoción Primer Año Kontezia — vigente durante 2026</p>
+  <div class="cards">
+
+    <!-- VIDEO SUELTO -->
+    <div class="card">
+      <div class="card-name">Individual</div>
+      <div class="card-title">Video Promocional Inteligente Pro</div>
+      <div class="price-amount"><span>$</span>2,000</div>
+      <div class="price-period">MXN · pago único</div>
+      <div class="divider"></div>
+      <div class="inc-title">Incluye</div>
+      <div class="it"><span class="it-check">✓</span><p><strong>1 Video Promocional</strong> de alta calidad creativa</p></div>
+      <div class="it"><span class="it-check">✓</span><p><strong>2 Historias</strong> para redes sociales</p></div>
+      <div class="it"><span class="it-check">✓</span><p><strong>4 Flyers</strong> digitales de regalo</p></div>
+      <a class="btn-card btn-outline-card" href="https://wa.link/veht57" target="_blank">Quiero este video</a>
+    </div>
+
+    <!-- MENSUAL -->
+    <div class="card featured">
+      <div class="featured-tag">⭐ Más Popular</div>
+      <div class="card-name">Mensual</div>
+      <div class="card-title">Paquete Contenido Completo</div>
+      <div class="price-amount"><span>$</span>5,000</div>
+      <div class="price-period">MXN · por mes</div>
+      <div class="divider"></div>
+      <div class="inc-title">Cada mes recibes</div>
+      <div class="it"><span class="it-check">✓</span><p><strong>1 Video Promocional Inteligente Pro</strong> — diferente cada mes</p></div>
+      <div class="it"><span class="it-check">✓</span><p><strong>4 Reels</strong> promocionales</p></div>
+      <div class="it"><span class="it-check">✓</span><p><strong>12 Reels</strong> base semanales</p></div>
+      <div class="it"><span class="it-check">✓</span><p><strong>12 Flyers</strong> digitales</p></div>
+      <div class="it"><span class="it-check">✓</span><p><strong>Publicación incluida</strong> — tú solo atiende clientes</p></div>
+      <a class="btn-card btn-purple" href="https://wa.link/4yqbky" target="_blank">Quiero este paquete</a>
+    </div>
+
+    <!-- CONTRATO -->
+    <div class="card">
+      <div class="card-name">Contrato</div>
+      <div class="card-title">4 Meses Garantizados</div>
+      <div class="price-amount"><span>$</span>12,000</div>
+      <div class="price-period">MXN · total 4 meses</div>
+      <div class="divider"></div>
+      <div class="inc-title">Todo el paquete mensual más</div>
+      <div class="it"><span class="it-check">✓</span><p><strong>Manual de Identidad de Marca</strong> completo</p></div>
+      <div class="it"><span class="it-check">✓</span><p><strong>Investigación</strong> de tu sector y competencia</p></div>
+      <div class="it"><span class="it-check">✓</span><p><strong>Estrategia de contenido</strong> personalizada</p></div>
+      <a class="btn-card btn-green" href="https://wa.link/88fysa" target="_blank">Quiero los 4 meses</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- PAGO -->
+<section class="pago-sec">
+  <h3>Forma de pago</h3>
+  <div class="pago-steps">
+    <div class="pago-step">
+      <div class="num"><sup>$</sup>50%</div>
+      <p>Al firmar<br>el contrato</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="pago-step">
+      <div class="num"><sup>$</sup>50%</div>
+      <p>Al iniciar<br>la producción</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="pago-step">
+      <div class="num" style="font-size:22px">Día 5</div>
+      <p>Pagos mensuales<br>siguientes</p>
+    </div>
+  </div>
+</section>
+
+<!-- NO INCLUYE -->
+<section class="no-sec">
+  <h3>No incluye</h3>
+  <div class="no-grid">
+    <div class="no-item">Gestión de comentarios</div>
+    <div class="no-item">Respuesta a mensajes directos</div>
+    <div class="no-item">Publicidad pagada</div>
+  </div>
+</section>
+
+<!-- POR QUÉ KONTEZIA -->
+<section class="porque">
+  <h2>¿Por qué elegir <em>Kontezia</em>?</h2>
+  <div class="porque-grid">
+    <div class="porque-item">
+      <div class="icon">🎯</div>
+      <h4>Solo 10 clientes</h4>
+      <p>Atención real, no masiva. Tu negocio nos importa.</p>
+    </div>
+    <div class="porque-item">
+      <div class="icon">⚡</div>
+      <h4>Entrega rápida</h4>
+      <p>Identidad de marca en 5-7 días. Contenido semanal puntual.</p>
+    </div>
+    <div class="porque-item">
+      <div class="icon">🚁</div>
+      <h4>Video aéreo con dron</h4>
+      <p>Nadie más en la región lo ofrece a este precio.</p>
+    </div>
+    <div class="porque-item">
+      <div class="icon">📍</div>
+      <h4>Somos de Comitán</h4>
+      <p>Conocemos tu mercado, tu comunidad, tu cliente.</p>
+    </div>
+    <div class="porque-item">
+      <div class="icon">📊</div>
+      <h4>Reporte mensual</h4>
+      <p>Datos reales. Lo que funciona y lo que no.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final" id="contacto">
+  <h2>Quedan pocos <em>espacios</em></h2>
+  <p>Trabajamos con máximo 10 marcas a la vez para garantizar calidad. Cuando se llena, hay lista de espera.</p>
+  <div class="espacios">
+    <div class="espacio ocupado"></div>
+    <div class="espacio ocupado"></div>
+    <div class="espacio libre"></div>
+    <div class="espacio libre"></div>
+    <div class="espacio libre"></div>
+    <div class="espacio libre"></div>
+    <div class="espacio libre"></div>
+    <div class="espacio libre"></div>
+    <div class="espacio libre"></div>
+    <div class="espacio libre"></div>
+  </div>
+  <p class="espacios-txt"><strong>2 ocupados · 8 disponibles</strong></p>
+  <a class="btn-main" href="https://wa.link/4yqbky" target="_blank">Reservar mi espacio ahora</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Kontezia Digital</strong> · Contenido Inteligente para tu Negocio</p>
+  <p style="margin-top:6px">Comitán de Domínguez, Chiapas · 2026</p>
+</footer>
+
+</body>
+</html>
